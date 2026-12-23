@@ -2,8 +2,8 @@
 
 ## Student
 
-- Name: **[Enter your full name]**
-- Group: **[Enter your group]**
+- Name: **[Alimurat Nurbakyt]**
+- Group: **[SE-2512]**
 
 ## Objective
 
