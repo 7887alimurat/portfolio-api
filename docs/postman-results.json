@@ -1,0 +1,216 @@
+[
+  {
+    "name": "List profiles",
+    "method": "GET",
+    "url": "http://localhost:3000/api/profiles",
+    "status": 200,
+    "statusText": "OK",
+    "body": [
+      {
+        "id": 1,
+        "name": "Amina Sadykova",
+        "email": "amina@example.com",
+        "title": "Web Developer",
+        "biography": "Builds web applications.",
+        "skills": [
+          "JavaScript",
+          "Express"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "name": "Status is 200",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Create profile",
+    "method": "POST",
+    "url": "http://localhost:3000/api/profiles",
+    "status": 201,
+    "statusText": "Created",
+    "body": {
+      "name": "Dana Ali",
+      "email": "dana@example.com",
+      "title": "Product Designer",
+      "biography": "Designs accessible digital products.",
+      "skills": [
+        "Figma",
+        "Prototyping"
+      ],
+      "id": 2
+    },
+    "assertions": [
+      {
+        "name": "Status is 201",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Get created profile",
+    "method": "GET",
+    "url": "http://localhost:3000/api/profiles/2",
+    "status": 200,
+    "statusText": "OK",
+    "body": {
+      "name": "Dana Ali",
+      "email": "dana@example.com",
+      "title": "Product Designer",
+      "biography": "Designs accessible digital products.",
+      "skills": [
+        "Figma",
+        "Prototyping"
+      ],
+      "id": 2
+    },
+    "assertions": [
+      {
+        "name": "Status is 200",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Update profile",
+    "method": "PUT",
+    "url": "http://localhost:3000/api/profiles/2",
+    "status": 200,
+    "statusText": "OK",
+    "body": {
+      "name": "Dana Ali",
+      "email": "dana@example.com",
+      "title": "Lead Product Designer",
+      "biography": "Designs accessible digital products.",
+      "skills": [
+        "Figma",
+        "Prototyping"
+      ],
+      "id": 2
+    },
+    "assertions": [
+      {
+        "name": "Status is 200",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Reject missing fields",
+    "method": "POST",
+    "url": "http://localhost:3000/api/profiles",
+    "status": 400,
+    "statusText": "Bad Request",
+    "body": {
+      "error": "Name, email, title and biography are required strings"
+    },
+    "assertions": [
+      {
+        "name": "Status is 400",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Reject malformed JSON",
+    "method": "POST",
+    "url": "http://localhost:3000/api/profiles",
+    "status": 400,
+    "statusText": "Bad Request",
+    "body": {
+      "error": "Invalid JSON"
+    },
+    "assertions": [
+      {
+        "name": "Status is 400",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Delete profile",
+    "method": "DELETE",
+    "url": "http://localhost:3000/api/profiles/2",
+    "status": 200,
+    "statusText": "OK",
+    "body": {
+      "message": "Profile deleted"
+    },
+    "assertions": [
+      {
+        "name": "Status is 200",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Get deleted profile",
+    "method": "GET",
+    "url": "http://localhost:3000/api/profiles/2",
+    "status": 404,
+    "statusText": "Not Found",
+    "body": {
+      "error": "Profile not found"
+    },
+    "assertions": [
+      {
+        "name": "Status is 404",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  },
+  {
+    "name": "Unknown route",
+    "method": "GET",
+    "url": "http://localhost:3000/unknown",
+    "status": 404,
+    "statusText": "Not Found",
+    "body": {
+      "error": "Route not found"
+    },
+    "assertions": [
+      {
+        "name": "Status is 404",
+        "passed": true
+      },
+      {
+        "name": "Response is JSON",
+        "passed": true
+      }
+    ]
+  }
+]
